@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard — RESQNET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+
+    <div class="main-wrapper">
+      <div class="sim-banner" role="note">
+        <i data-lucide="bar-chart-3" style="width:14px;height:14px;"></i>
+        <span><strong>DYNAMIC ANALYTICS:</strong> All charts and response-time metrics are calculated directly from stored simulation data.</span>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Operational Analytics</div>
+            <div class="topbar-subtitle" id="topbarSubtitle">Incident trends, response times, and team workload</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="analyticsExportCsvBtn">
+            <i data-lucide="download"></i> Export Filtered CSV
+          </button>
+          <div class="notif-dropdown-wrap">
+            <button type="button" class="icon-btn" id="topbarBellBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="bell-count hidden" id="topbarBellCount">0</span>
+            </button>
+            <div class="notif-dropdown" id="topbarNotifDropdown">
+              <div class="card-header" style="padding:0.75rem 1rem;margin-bottom:0;border-bottom:1px solid var(--border-subtle);">
+                <strong class="text-sm">Recent Alerts</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="topbarMarkAllRead">Mark all read</button>
+              </div>
+              <div class="notif-list" id="topbarNotifList"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent">
+        <section class="card mb-2">
+          <div class="filter-toolbar" style="margin-bottom:0;">
+            <select id="analyticsRangeFilter" class="form-select" aria-label="Date range filter">
+              <option value="all">Date Range: All Time</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+            <select id="analyticsBoroughFilter" class="form-select" aria-label="Borough filter">
+              <option value="all">All NYC Boroughs</option>
+              <option value="Manhattan">Manhattan</option>
+              <option value="Brooklyn">Brooklyn</option>
+              <option value="Queens">Queens</option>
+              <option value="Bronx">Bronx</option>
+              <option value="Staten Island">Staten Island</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Filtered Incidents</span><i data-lucide="database"></i></div>
+            <div class="kpi-value" id="anaTotalCount">0</div>
+            <div class="kpi-meta">Matching selected filters</div>
+          </div>
+          <div class="kpi-card kpi-resolved">
+            <div class="kpi-top"><span>Resolution Rate</span><i data-lucide="check-circle-2"></i></div>
+            <div class="kpi-value" id="anaResolutionRate">N/A</div>
+            <div class="kpi-meta">Resolved / Total</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Avg Dispatch Time</span><i data-lucide="clock"></i></div>
+            <div class="kpi-value" id="anaAvgDispatch">N/A</div>
+            <div class="kpi-meta">Reported → Dispatched</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Avg Resolution Time</span><i data-lucide="timer"></i></div>
+            <div class="kpi-value" id="anaAvgResolution">N/A</div>
+            <div class="kpi-meta">Reported → Resolved</div>
+          </div>
+        </section>
+
+        <section id="analyticsEmptyState" class="card empty-state hidden">
+          <i data-lucide="bar-chart-3"></i>
+          <p>No incidents match the selected date range and borough filter. Adjust filters above to inspect charts.</p>
+        </section>
+
+        <section id="analyticsChartsContainer">
+          <div class="charts-row">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Incidents by Category</h2></div>
+              <div class="chart-box"><canvas id="chartByCategory"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Incidents by Severity</h2></div>
+              <div class="chart-box"><canvas id="chartBySeverity"></canvas></div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Incidents by Borough</h2></div>
+              <div class="chart-box"><canvas id="chartByBorough"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Active vs Resolved Incidents</h2></div>
+              <div class="chart-box"><canvas id="chartActiveResolved"></canvas></div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Daily Incident Trends</h2></div>
+              <div class="chart-box"><canvas id="chartDailyTrends"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Response Team Workload</h2></div>
+              <div class="chart-box"><canvas id="chartTeamWorkload"></canvas></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/analytics.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ResqAnalyticsPage.init();
+    });
+  </script>
+</body>
+</html>

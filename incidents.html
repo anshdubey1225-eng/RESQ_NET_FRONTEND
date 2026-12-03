@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Priority Board — RESQNET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+
+    <div class="main-wrapper">
+      <div class="sim-banner" role="note">
+        <i data-lucide="calculator" style="width:14px;height:14px;"></i>
+        <span><strong>PRIORITY FORMULA:</strong> Score (0–100) = Severity Weight (max 60) + Affected People (max 25) + Wait Time (max 15). Rule-based simulation, not medical/AI triage.</span>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Incident Priority Board</div>
+            <div class="topbar-subtitle" id="topbarSubtitle">Coordinator triage, duplicate review, and dispatch queue</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">
+            <i data-lucide="download"></i> Export CSV
+          </button>
+          <div class="notif-dropdown-wrap">
+            <button type="button" class="icon-btn" id="topbarBellBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="bell-count hidden" id="topbarBellCount">0</span>
+            </button>
+            <div class="notif-dropdown" id="topbarNotifDropdown">
+              <div class="card-header" style="padding:0.75rem 1rem;margin-bottom:0;border-bottom:1px solid var(--border-subtle);">
+                <strong class="text-sm">Recent Alerts</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="topbarMarkAllRead">Mark all read</button>
+              </div>
+              <div class="notif-list" id="topbarNotifList"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent">
+        <section class="card mb-2">
+          <div class="filter-toolbar">
+            <input id="incSearchInput" class="form-control search-input" type="search" placeholder="Search by ID, title, or location..." aria-label="Search incidents" />
+            <select id="incTypeFilter" class="form-select" aria-label="Filter by emergency type">
+              <option value="all">All Types</option>
+              <option value="Fire">Fire</option>
+              <option value="Medical emergency">Medical emergency</option>
+              <option value="Structural collapse">Structural collapse</option>
+              <option value="Explosion">Explosion</option>
+              <option value="Road accident">Road accident</option>
+              <option value="Flood">Flood</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="incSeverityFilter" class="form-select" aria-label="Filter by severity">
+              <option value="all">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="incBoroughFilter" class="form-select" aria-label="Filter by borough">
+              <option value="all">All Boroughs</option>
+              <option value="Manhattan">Manhattan</option>
+              <option value="Brooklyn">Brooklyn</option>
+              <option value="Queens">Queens</option>
+              <option value="Bronx">Bronx</option>
+              <option value="Staten Island">Staten Island</option>
+            </select>
+            <select id="incStatusFilter" class="form-select" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="incSortSelect" class="form-select" aria-label="Sort incidents">
+              <option value="priority_desc">Sort: Priority Score</option>
+              <option value="severity_desc">Sort: Severity</option>
+              <option value="time_desc">Sort: Newest First</option>
+              <option value="time_asc">Sort: Oldest First</option>
+            </select>
+          </div>
+
+          <div class="flex justify-between items-center gap-1 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-muted" id="incResultCount">0 incident(s)</span>
+              <label class="text-xs text-muted flex items-center gap-1" style="cursor:pointer;">
+                <input type="checkbox" id="showMergedToggle" /> Show merged duplicates
+              </label>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" class="btn btn-primary btn-sm" id="viewTableBtn">
+                <i data-lucide="table"></i> Table View
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="viewCardBtn">
+                <i data-lucide="layout-grid"></i> Card View
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="incidentsBoardContainer"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Incident Detail & Triage Modal -->
+  <div class="modal-overlay" id="incidentDetailModal" role="dialog" aria-modal="true" aria-labelledby="incidentDetailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="card-title" id="incidentDetailModalTitle"><i data-lucide="file-text"></i> Incident Command Details</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeIncidentDetailModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="incidentDetailBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/incidents.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ResqIncidentsPage.init();
+    });
+  </script>
+</body>
+</html>

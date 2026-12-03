@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RESQNET Shield Pulse Logo">
+  <defs>
+    <linearGradient id="resqShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="resqInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#060b16" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path
+    d="M32 4L8 13.5V30.5C8 45.2 18.2 56.6 32 60C45.8 56.6 56 45.2 56 30.5V13.5L32 4Z"
+    fill="url(#resqShieldGrad)"
+  />
+  <!-- Inner Dark Core -->
+  <path
+    d="M32 8.5L12.5 16.2V30.3C12.5 42.6 20.8 52.1 32 55.2C43.2 52.1 51.5 42.6 51.5 30.3V16.2L32 8.5Z"
+    fill="url(#resqInnerGrad)"
+  />
+  <!-- Subtle Cross / Beacon Ring -->
+  <circle cx="32" cy="31" r="13" fill="none" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="3 2" />
+  <!-- Emergency Pulse Line -->
+  <path
+    d="M15.5 32H22.5L26 23L31 41L36 26.5L39.5 32H48.5"
+    fill="none"
+    stroke="#38bdf8"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Alert Beacon Dot -->
+  <circle cx="32" cy="17" r="2.6" fill="#ef4444" />
+</svg>

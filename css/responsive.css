@@ -1,0 +1,78 @@
+/* ==========================================================================
+   RESQNET — Responsive Breakpoints (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .workflow-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding-top: 2.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop.open {
+    display: block;
+  }
+  .main-wrapper {
+    margin-left: 0;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .landing-nav-links {
+    display: none;
+  }
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+  .lifecycle-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content {
+    padding: 1rem;
+  }
+  .topbar {
+    padding: 0.65rem 1rem;
+  }
+  .landing-nav {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .workflow-strip,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .lifecycle-stepper {
+    grid-template-columns: 1fr;
+  }
+  .borough-grid-map {
+    grid-template-columns: 1fr 1fr;
+  }
+  .topbar-subtitle {
+    display: none;
+  }
+}

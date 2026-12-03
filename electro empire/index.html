@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESQNET — Emergency Response Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <div class="sim-banner" role="note">
+    <i data-lucide="alert-triangle" style="width:15px;height:15px;"></i>
+    <span><strong>HACKATHON SIMULATION MODE:</strong> RESQNET is an educational prototype for DEV OR DIE (MNNIT Allahabad). It uses simulated data and never contacts real emergency services.</span>
+  </div>
+
+  <header class="landing-header">
+    <nav class="landing-nav" aria-label="Landing Navigation">
+      <a class="brand-lockup" href="index.html">
+        <img src="assets/logo.svg" alt="RESQNET Logo" />
+        <div class="brand-text">
+          <span class="brand-name">RESQ<span>NET</span></span>
+          <span class="brand-tagline">Every Second Counts.</span>
+        </div>
+      </a>
+      <div class="landing-nav-links">
+        <a href="#workflow">Workflow</a>
+        <a href="#features">Capabilities</a>
+        <a href="#credits">Team Electro Empire</a>
+      </div>
+      <div class="flex gap-1">
+        <a class="btn btn-secondary btn-sm" href="tracking.html">Track Incident</a>
+        <a class="btn btn-secondary btn-sm" href="login.html">Authorized Login</a>
+        <a class="btn btn-danger btn-sm" href="report.html">Report Emergency</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero-section">
+      <div>
+        <div class="hero-eyebrow">
+          <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+          Operation: Save New York · Problem Statement 01
+        </div>
+        <h1 class="hero-title">
+          Centralised <span>Emergency Command</span> Across All Five NYC Boroughs.
+        </h1>
+        <p class="hero-lead">
+          When fires, structural collapses, and medical emergencies hit New York simultaneously, scattered reports cost lives. RESQNET unifies citizen reporting, rule-based priority triage, team dispatch, and live lifecycle tracking in one command hub.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-danger btn-lg" href="report.html" id="heroReportBtn">
+            <i data-lucide="siren"></i> Report Emergency — No Login Required
+          </a>
+          <a class="btn btn-primary btn-lg" href="tracking.html" id="heroTrackBtn">
+            <i data-lucide="activity"></i> Track Your Incident
+          </a>
+          <a class="btn btn-secondary btn-lg" href="login.html" id="heroLoginBtn">
+            <i data-lucide="shield-check"></i> Authorized Personnel Login
+          </a>
+        </div>
+        <p class="text-xs text-muted">
+          Local-first simulation powered by HTML5, CSS3, Vanilla JS, LocalStorage, Leaflet &amp; Chart.js. Runs directly on VS Code Live Server with zero paid API keys.
+        </p>
+      </div>
+
+      <aside class="hero-command-panel" aria-label="Live Simulation Snapshot">
+        <div class="cmd-panel-header">
+          <span class="live-dot">NYC Command Simulation Active</span>
+          <span class="mono">5 Boroughs</span>
+        </div>
+        <div class="cmd-mini-grid">
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" id="landingTotalInc">—</div>
+            <div class="cmd-mini-lbl">Simulated Incidents</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#fca5a5;" id="landingCritInc">—</div>
+            <div class="cmd-mini-lbl">Active Critical</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#86efac;" id="landingAvailTeams">—</div>
+            <div class="cmd-mini-lbl">Available Teams</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#7dd3fc;" id="landingResolvedInc">—</div>
+            <div class="cmd-mini-lbl">Resolved Incidents</div>
+          </div>
+        </div>
+        <div class="alert-box alert-info">
+          <i data-lucide="info"></i>
+          <div class="text-xs">
+            <strong>Public &amp; Role-Based Access:</strong> Citizens can report emergencies and track incident IDs immediately without logging in, or optionally sign in as a <strong>Citizen</strong>. <strong>Coordinators</strong> and <strong>Responders</strong> require role-based sign-in.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="landing-section" id="workflow">
+      <div class="section-header">
+        <h2>End-to-End Emergency Response Workflow</h2>
+        <p>Every emergency follows a structured, auditable pipeline from initial citizen report to confirmed resolution.</p>
+      </div>
+      <div class="workflow-strip">
+        <article class="workflow-step">
+          <div class="workflow-step-num">1</div>
+          <h3>Report</h3>
+          <p>Citizens log incident type, severity, borough, affected count, and map coordinates.</p>
+        </article>
+        <article class="workflow-step">
+          <div class="workflow-step-num">2</div>
+          <h3>Triage</h3>
+          <p>Transparent rule-based priority scoring ranks critical emergencies first and flags duplicates.</p>
+        </article>
+        <article class="workflow-step">
+          <div class="workflow-step-num">3</div>
+          <h3>Assign</h3>
+          <p>Coordinators match specialized available response units while preventing double-booking.</p>
+        </article>
+        <article class="workflow-step">
+          <div class="workflow-step-num">4</div>
+          <h3>Track</h3>
+          <p>Field teams advance status from Dispatched to In Progress with timestamped notes.</p>
+        </article>
+        <article class="workflow-step">
+          <div class="workflow-step-num">5</div>
+          <h3>Resolve</h3>
+          <p>Closing an incident updates analytics and automatically frees the assigned response team.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="section-header">
+        <h2>Core &amp; Advanced Command Capabilities</h2>
+        <p>Built cleanly for real-time clarity under pressure—no bloated frameworks, no placeholder buttons.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="map-pin"></i></div>
+          <h3>Interactive NYC Map</h3>
+          <p class="text-sm text-muted mt-1">Leaflet + OpenStreetMap view across Manhattan, Brooklyn, Queens, Bronx, and Staten Island with resilient offline fallback.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="calculator"></i></div>
+          <h3>Smart Priority Scoring</h3>
+          <p class="text-sm text-muted mt-1">Deterministic 0–100 score combining severity weight, people affected, and waiting duration with coordinator override logs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="shield-alert"></i></div>
+          <h3>Role-Based Access</h3>
+          <p class="text-sm text-muted mt-1">Dedicated workspaces and navigation for Citizens, Emergency Coordinators, and Response Team Members.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="copy-check"></i></div>
+          <h3>Duplicate Detection</h3>
+          <p class="text-sm text-muted mt-1">Identifies overlapping reports by category, proximity, time, and wording—allowing safe merges without deleting records.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="bell-ring"></i></div>
+          <h3>Cross-Tab Local Alerts</h3>
+          <p class="text-sm text-muted mt-1">Instant critical alerts, unread counters, and browser storage-event synchronization across open tabs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+          <h3>Analytics &amp; CSV Export</h3>
+          <p class="text-sm text-muted mt-1">Chart.js breakdowns of response times, borough hotspots, team workload, and coordinator CSV summary exports.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" id="credits">
+    <div class="landing-footer-inner">
+      <div>
+        <div class="brand-name">RESQ<span>NET</span> — Electro Empire</div>
+        <p class="text-xs text-muted mt-1">
+          Team Leaders: Ansh Dubey · Anshumaan Shankar · Aditya Pimparkar | DEV OR DIE – Web Development Track, MNNIT Allahabad
+        </p>
+      </div>
+      <div class="text-xs text-muted">
+        Demonstration Mode Only · Simulated NYC Emergency Dataset · "Every Second Counts."
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      window.ResqSeed.ensureInitialized();
+      var incidents = window.ResqStorage.getAll('incidents').filter(function (i) { return i.status !== 'Merged'; });
+      var teams = window.ResqStorage.getAll('teams');
+      var crit = incidents.filter(function (i) { return i.severity === 'Critical' && i.status !== 'Resolved'; });
+      var res = incidents.filter(function (i) { return i.status === 'Resolved'; });
+      var avail = teams.filter(function (t) { return t.availability === 'Available'; });
+
+      document.getElementById('landingTotalInc').textContent = incidents.length;
+      document.getElementById('landingCritInc').textContent = crit.length;
+      document.getElementById('landingAvailTeams').textContent = avail.length + '/' + teams.length;
+      document.getElementById('landingResolvedInc').textContent = res.length;
+
+      var user = window.ResqAuth.getCurrentUser();
+      var loginBtn = document.getElementById('heroLoginBtn');
+      if (user && loginBtn && (user.role === 'coordinator' || user.role === 'responder')) {
+        loginBtn.title = 'Signed in as ' + user.name + ' (' + user.role + ')';
+      }
+      window.ResqUtils.renderIcons();
+    })();
+  </script>
+</body>
+</html>

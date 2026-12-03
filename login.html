@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Login — RESQNET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="login-page">
+  <div class="sim-banner" role="note">
+    <i data-lucide="shield-alert" style="width:15px;height:15px;"></i>
+    <span><strong>SIMULATED AUTHENTICATION:</strong> Browser LocalStorage sessions are for hackathon demonstration only—not production security.</span>
+  </div>
+
+  <header class="landing-header">
+    <div class="landing-nav">
+      <a class="brand-lockup" href="index.html">
+        <img src="assets/logo.svg" alt="RESQNET Logo" />
+        <div class="brand-text">
+          <span class="brand-name">RESQ<span>NET</span></span>
+          <span class="brand-tagline">Every Second Counts.</span>
+        </div>
+      </a>
+      <a class="btn btn-secondary btn-sm" href="index.html">
+        <i data-lucide="arrow-left"></i> Back to Landing
+      </a>
+    </div>
+  </header>
+
+  <main class="login-container">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1 class="card-title" style="font-size:1.35rem;">Command Portal Sign In</h1>
+          <p class="card-subtitle">Authenticate with one of the demo role credentials</p>
+        </div>
+      </div>
+
+      <div id="loginErrorBox" class="alert-box alert-danger hidden mb-2" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group mb-1">
+          <label class="form-label" for="loginEmail">Demo Email <span class="req">*</span></label>
+          <input id="loginEmail" class="form-control" type="email" required placeholder="coordinator@resqnet.demo" autocomplete="username" />
+        </div>
+        <div class="form-group mb-2">
+          <label class="form-label" for="loginPassword">Demo Password <span class="req">*</span></label>
+          <input id="loginPassword" class="form-control" type="password" required placeholder="Enter demo password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i data-lucide="log-in"></i> Sign In to RESQNET
+        </button>
+      </form>
+
+      <div class="alert-box alert-info mt-2">
+        <i data-lucide="info"></i>
+        <div class="text-xs">
+          <strong>Session Persistence:</strong> Your signed-in role persists across page refreshes via browser <code>localStorage</code> until you click Logout. Never enter real personal passwords here.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Demo Role Accounts</h2>
+          <p class="card-subtitle">Click "Fill" to populate credentials or "Sign In" to enter immediately</p>
+        </div>
+      </div>
+
+      <div class="demo-cred-card">
+        <div>
+          <span class="badge badge-low">1. Citizen / Reporter</span>
+          <div style="font-weight:700;margin-top:4px;">Maya Lin</div>
+          <div class="mono text-xs text-muted">citizen@resqnet.demo / Citizen@123</div>
+          <div class="text-xs text-muted mt-1">Can report emergencies and track submitted reports.</div>
+        </div>
+        <div class="flex gap-1" style="flex-direction:column;">
+          <button type="button" class="btn btn-primary btn-sm" data-demo-login="citizen@resqnet.demo|Citizen@123">Sign In</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-fill="citizen@resqnet.demo|Citizen@123">Fill</button>
+        </div>
+      </div>
+
+      <div class="demo-cred-card">
+        <div>
+          <span class="badge badge-dispatched">2. Emergency Coordinator</span>
+          <div style="font-weight:700;margin-top:4px;">Alex Mercer</div>
+          <div class="mono text-xs text-muted">coordinator@resqnet.demo / Coord@123</div>
+          <div class="text-xs text-muted mt-1">Full triage, priority adjustments, team dispatch, merges, analytics &amp; CSV export.</div>
+        </div>
+        <div class="flex gap-1" style="flex-direction:column;">
+          <button type="button" class="btn btn-primary btn-sm" data-demo-login="coordinator@resqnet.demo|Coord@123">Sign In</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-fill="coordinator@resqnet.demo|Coord@123">Fill</button>
+        </div>
+      </div>
+
+      <div class="demo-cred-card">
+        <div>
+          <span class="badge badge-in-progress">3. Response Team Member</span>
+          <div style="font-weight:700;margin-top:4px;">Capt. Elena Vance (Manhattan Engine 42)</div>
+          <div class="mono text-xs text-muted">responder@resqnet.demo / Respond@123</div>
+          <div class="text-xs text-muted mt-1">Views team-assigned incidents and updates In Progress → Resolved.</div>
+        </div>
+        <div class="flex gap-1" style="flex-direction:column;">
+          <button type="button" class="btn btn-primary btn-sm" data-demo-login="responder@resqnet.demo|Respond@123">Sign In</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-fill="responder@resqnet.demo|Respond@123">Fill</button>
+        </div>
+      </div>
+
+      <div class="demo-cred-card" style="margin-bottom:0;">
+        <div>
+          <span class="badge badge-in-progress">Alt Responder (Trauma Unit 7)</span>
+          <div style="font-weight:700;margin-top:4px;">Dr. Marcus Cole (Metro Trauma Unit 7)</div>
+          <div class="mono text-xs text-muted">medic@resqnet.demo / Respond@123</div>
+        </div>
+        <div class="flex gap-1" style="flex-direction:column;">
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-login="medic@resqnet.demo|Respond@123">Sign In</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('loginForm');
+      var emailInput = document.getElementById('loginEmail');
+      var passInput = document.getElementById('loginPassword');
+      var errBox = document.getElementById('loginErrorBox');
+      var params = new URLSearchParams(window.location.search || '');
+      var nextUrl = params.get('next');
+
+      async function performLogin(email, password) {
+        errBox.classList.add('hidden');
+        try {
+          var res = await window.ResqAuth.login(email, password);
+          if (!res.ok) {
+            errBox.textContent = res.error || 'Login failed.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          var target = res.homeUrl;
+          if (nextUrl && window.ResqAuth.isRoleAllowedOnPage(res.user.role, nextUrl)) {
+            target = nextUrl;
+          }
+          window.location.href = target;
+        } catch (err) {
+          errBox.textContent = 'Cannot reach backend server (http://localhost:5000). Make sure the Express server is running.';
+          errBox.classList.remove('hidden');
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        performLogin(emailInput.value, passInput.value);
+      });
+
+      var fillBtns = document.querySelectorAll('[data-demo-fill]');
+      for (var i = 0; i < fillBtns.length; i++) {
+        fillBtns[i].addEventListener('click', function () {
+          var parts = this.getAttribute('data-demo-fill').split('|');
+          emailInput.value = parts[0];
+          passInput.value = parts[1];
+        });
+      }
+
+      var loginBtns = document.querySelectorAll('[data-demo-login]');
+      for (var j = 0; j < loginBtns.length; j++) {
+        loginBtns[j].addEventListener('click', function () {
+          var parts = this.getAttribute('data-demo-login').split('|');
+          emailInput.value = parts[0];
+          passInput.value = parts[1];
+          performLogin(parts[0], parts[1]);
+        });
+      }
+
+      window.ResqUtils.renderIcons();
+    })();
+  </script>
+</body>
+</html>

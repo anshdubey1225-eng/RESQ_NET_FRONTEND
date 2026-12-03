@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Tracking — RESQNET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+
+    <div class="main-wrapper">
+      <div class="sim-banner" role="note">
+        <i data-lucide="activity" style="width:14px;height:14px;"></i>
+        <span><strong>LIFECYCLE GUARDED:</strong> Reported → Dispatched → In Progress → Resolved. Invalid transitions are blocked automatically.</span>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Incident Lifecycle Tracking</div>
+            <div class="topbar-subtitle" id="topbarSubtitle">Track progress, notes, and status milestones</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="notif-dropdown-wrap">
+            <button type="button" class="icon-btn" id="topbarBellBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="bell-count hidden" id="topbarBellCount">0</span>
+            </button>
+            <div class="notif-dropdown" id="topbarNotifDropdown">
+              <div class="card-header" style="padding:0.75rem 1rem;margin-bottom:0;border-bottom:1px solid var(--border-subtle);">
+                <strong class="text-sm">Recent Alerts</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="topbarMarkAllRead">Mark all read</button>
+              </div>
+              <div class="notif-list" id="topbarNotifList"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent">
+        <section class="card mb-2">
+          <form id="trackLookupForm" class="flex gap-1 flex-wrap items-center">
+            <label class="form-label" for="trackSearchInput" style="margin-right:0.25rem;">Lookup by Incident ID:</label>
+            <input id="trackSearchInput" class="form-control mono" type="text" placeholder="e.g., INC-1001" style="max-width:260px;" />
+            <button type="submit" class="btn btn-primary btn-sm">
+              <i data-lucide="search"></i> Track ID
+            </button>
+          </form>
+        </section>
+
+        <section id="trackQuickList" class="mb-2"></section>
+        <section id="trackDetailContainer"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tracking.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ResqTrackingPage.init();
+    });
+  </script>
+</body>
+</html>

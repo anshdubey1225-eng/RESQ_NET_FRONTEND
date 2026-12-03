@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESQNET — Emergency Response Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <div class="sim-banner" role="note">
+    <i data-lucide="alert-triangle" style="width:15px;height:15px;"></i>
+    <span><strong>HACKATHON SIMULATION MODE:</strong> RESQNET is an educational prototype for DEV OR DIE (MNNIT Allahabad). It uses simulated data and never contacts real emergency services.</span>
+  </div>
+
+  <header class="landing-header">
+    <nav class="landing-nav" aria-label="Landing Navigation">
+      <a class="brand-lockup" href="index.html">
+        <img src="assets/logo.svg" alt="RESQNET Logo" />
+        <div class="brand-text">
+          <span class="brand-name">RESQ<span>NET</span></span>
+          <span class="brand-tagline">Every Second Counts.</span>
+        </div>
+      </a>
+      <div class="landing-nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#credits">About</a>
+      </div>
+      <div class="flex gap-1">
+        <a class="btn btn-secondary btn-sm" href="tracking.html">Track Incident</a>
+        <a class="btn btn-secondary btn-sm" href="login.html">Authorized Login</a>
+        <a class="btn btn-danger btn-sm" href="report.html">Report Emergency</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero-section">
+      <div>
+        <div class="hero-eyebrow">
+          <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+          NYC Emergency Response Simulation
+        </div>
+        <h1 class="hero-title">
+          Report &amp; Track <span>Emergencies</span> Across NYC.
+        </h1>
+        <p class="hero-lead">
+          Submit an emergency report in seconds with no login, or track an existing Incident ID.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-danger" href="report.html" id="heroReportBtn">
+            <i data-lucide="siren"></i> Report Emergency — No Login Required
+          </a>
+          <a class="btn btn-primary" href="tracking.html" id="heroTrackBtn">
+            <i data-lucide="activity"></i> Track Your Incident
+          </a>
+        </div>
+        <div>
+          <a class="btn btn-secondary btn-sm" href="login.html" id="heroLoginBtn">
+            <i data-lucide="shield-check"></i> Authorized Personnel Login
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-command-panel" aria-label="Live Simulation Snapshot">
+        <div class="cmd-panel-header">
+          <span class="live-dot">Simulation Active</span>
+          <span class="mono">5 NYC Boroughs</span>
+        </div>
+        <div class="cmd-mini-grid">
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" id="landingTotalInc">—</div>
+            <div class="cmd-mini-lbl">Total Incidents</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#fca5a5;" id="landingCritInc">—</div>
+            <div class="cmd-mini-lbl">Active Critical</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#86efac;" id="landingAvailTeams">—</div>
+            <div class="cmd-mini-lbl">Available Teams</div>
+          </div>
+          <div class="cmd-mini-stat">
+            <div class="cmd-mini-val" style="color:#7dd3fc;" id="landingResolvedInc">—</div>
+            <div class="cmd-mini-lbl">Resolved</div>
+          </div>
+        </div>
+        <p class="text-xs text-muted" style="margin:0;">
+          Public reporting &amp; tracking need no account. Coordinators and responders sign in via Authorized Personnel Login.
+        </p>
+      </aside>
+    </section>
+
+    <section class="landing-section" id="how-it-works">
+      <div class="section-header">
+        <h2>How RESQNET Works</h2>
+        <p>Three simple steps from emergency report to resolution.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="workflow-step-num" style="margin-bottom:0.75rem;">1</div>
+          <h3>Report Instantly</h3>
+          <p class="text-sm text-muted mt-1">Submit an emergency report right away—no login required—and receive a unique Incident ID.</p>
+        </article>
+        <article class="feature-card">
+          <div class="workflow-step-num" style="margin-bottom:0.75rem;">2</div>
+          <h3>Track Progress</h3>
+          <p class="text-sm text-muted mt-1">Enter your Incident ID anytime to see live dispatch and response milestones.</p>
+        </article>
+        <article class="feature-card">
+          <div class="workflow-step-num" style="margin-bottom:0.75rem;">3</div>
+          <h3>Coordinate &amp; Resolve</h3>
+          <p class="text-sm text-muted mt-1">Authorized coordinators and field teams triage priority, dispatch units, and close incidents.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer" id="credits">
+    <div class="landing-footer-inner">
+      <div>
+        <div class="brand-name">RESQ<span>NET</span> — Electro Empire</div>
+        <p class="text-xs text-muted mt-1">
+          Team Leaders: Ansh Dubey · Anshumaan Shankar · Aditya Pimparkar | DEV OR DIE – Web Development Track, MNNIT Allahabad
+        </p>
+      </div>
+      <div class="text-xs text-muted">
+        Demonstration Mode Only · Simulated NYC Emergency Dataset · "Every Second Counts."
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      try {
+        var res = await window.ResqApi.get('/dashboard');
+        if (res && res.ok && res.kpis) {
+          document.getElementById('landingTotalInc').textContent = res.kpis.totalIncidents;
+          document.getElementById('landingCritInc').textContent = res.kpis.criticalIncidents;
+          document.getElementById('landingAvailTeams').textContent = res.kpis.availableTeams + '/' + res.kpis.totalTeams;
+          document.getElementById('landingResolvedInc').textContent = res.kpis.resolvedIncidents;
+        }
+      } catch (err) {
+        console.warn('Landing stats unavailable:', err);
+      }
+
+      var user = window.ResqAuth.getCurrentUser();
+      var loginBtn = document.getElementById('heroLoginBtn');
+      if (user && loginBtn && (user.role === 'coordinator' || user.role === 'responder')) {
+        loginBtn.title = 'Signed in as ' + user.name + ' (' + user.role + ')';
+      }
+      window.ResqUtils.renderIcons();
+    })();
+  </script>
+</body>
+</html>

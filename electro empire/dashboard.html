@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Dashboard — RESQNET</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#pageContent">Skip to content</a>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+
+    <div class="main-wrapper">
+      <div class="sim-banner" role="note">
+        <i data-lucide="radio" style="width:14px;height:14px;"></i>
+        <span><strong>SIMULATION MODE:</strong> Fictional NYC emergency operations data stored locally in your browser.</span>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Command Dashboard</div>
+            <div class="topbar-subtitle" id="topbarSubtitle">Loading operational telemetry...</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="notif-dropdown-wrap">
+            <button type="button" class="icon-btn" id="topbarBellBtn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="bell-count hidden" id="topbarBellCount">0</span>
+            </button>
+            <div class="notif-dropdown" id="topbarNotifDropdown">
+              <div class="card-header" style="padding:0.75rem 1rem;margin-bottom:0;border-bottom:1px solid var(--border-subtle);">
+                <strong class="text-sm">Recent Alerts</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="topbarMarkAllRead">Mark all read</button>
+              </div>
+              <div class="notif-list" id="topbarNotifList"></div>
+              <div style="padding:0.6rem 1rem;border-top:1px solid var(--border-subtle);text-align:center;">
+                <a class="text-xs" href="notifications.html">View All Alerts &amp; Audit History →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent">
+        <!-- Role-Aware Quick Actions Bar -->
+        <section class="card mb-2" style="padding:0.85rem 1.1rem;" aria-label="Quick Actions">
+          <div class="flex justify-between items-center gap-1 flex-wrap">
+            <span class="text-xs text-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Quick Command Actions</span>
+            <div id="dashQuickActions" class="flex gap-1 flex-wrap"></div>
+          </div>
+        </section>
+
+        <!-- Dynamically Calculated KPI Row -->
+        <section class="kpi-grid" aria-label="Key Command Metrics">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Total Reported</span><i data-lucide="clipboard-list"></i></div>
+            <div class="kpi-value" id="kpiTotalIncidents">0</div>
+            <div class="kpi-meta">All non-merged records</div>
+          </div>
+          <div class="kpi-card kpi-high">
+            <div class="kpi-top"><span>Active Emergencies</span><i data-lucide="flame"></i></div>
+            <div class="kpi-value" id="kpiActiveEmergencies">0</div>
+            <div class="kpi-meta">Reported, Dispatched, In Progress</div>
+          </div>
+          <div class="kpi-card kpi-critical">
+            <div class="kpi-top"><span>Critical Incidents</span><i data-lucide="alert-octagon"></i></div>
+            <div class="kpi-value" id="kpiCriticalIncidents">0</div>
+            <div class="kpi-meta">Unresolved Critical priority</div>
+          </div>
+          <div class="kpi-card kpi-resolved">
+            <div class="kpi-top"><span>Resolved Incidents</span><i data-lucide="check-circle-2"></i></div>
+            <div class="kpi-value" id="kpiResolvedIncidents">0</div>
+            <div class="kpi-meta">Completed operations</div>
+          </div>
+          <div class="kpi-card kpi-resolved">
+            <div class="kpi-top"><span>Available Teams</span><i data-lucide="shield-check"></i></div>
+            <div class="kpi-value" id="kpiAvailableTeams">0</div>
+            <div class="kpi-meta">Ready for immediate dispatch</div>
+          </div>
+          <div class="kpi-card kpi-high">
+            <div class="kpi-top"><span>Busy Teams</span><i data-lucide="truck"></i></div>
+            <div class="kpi-value" id="kpiBusyTeams">0</div>
+            <div class="kpi-meta">Deployed on active missions</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Avg Dispatch Time</span><i data-lucide="timer"></i></div>
+            <div class="kpi-value" id="kpiAvgResponse">—</div>
+            <div class="kpi-meta">Report to Dispatch average</div>
+          </div>
+        </section>
+
+        <!-- Map + Priority Queue -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i data-lucide="map"></i> Live NYC Emergency Map</h2>
+                <p class="card-subtitle">Color-coded by severity across 5 NYC boroughs</p>
+              </div>
+              <div class="flex gap-1 flex-wrap">
+                <select id="dashMapSeverityFilter" class="form-select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.8rem;" aria-label="Filter map by severity">
+                  <option value="all">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+                <select id="dashMapStatusFilter" class="form-select" style="width:auto;padding:0.35rem 0.65rem;font-size:0.8rem;" aria-label="Filter map by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Reported">Reported</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+            <div class="map-wrapper" id="dashboardMap"></div>
+            <div class="mt-2">
+              <div class="text-xs text-muted mb-1"><strong>Simulated Incident Concentration by Borough</strong></div>
+              <div class="borough-bars" id="dashBoroughOverview"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i data-lucide="siren"></i> Top Priority Queue</h2>
+                <p class="card-subtitle">Ranked dynamically by Smart Priority Score (0–100)</p>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="incidents.html">All Incidents</a>
+            </div>
+            <div id="dashPriorityList"></div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="charts-row">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i data-lucide="pie-chart"></i> Severity Distribution</h2>
+            </div>
+            <div class="chart-box" id="dashSeverityChartWrap">
+              <canvas id="dashSeverityChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i data-lucide="bar-chart-2"></i> Incident Status Distribution</h2>
+            </div>
+            <div class="chart-box" id="dashStatusChartWrap">
+              <canvas id="dashStatusChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Teams + Activity + Notifications -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i data-lucide="users"></i> Response Team Readiness</h2>
+              <a class="btn btn-secondary btn-sm" href="teams.html">Manage Teams</a>
+            </div>
+            <div id="dashTeamOverview"></div>
+          </div>
+          <div class="flex" style="flex-direction:column;gap:1.25rem;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><i data-lucide="history"></i> Recent Incident Activity</h2>
+              </div>
+              <div id="dashRecentActivity"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><i data-lucide="bell-ring"></i> Recent Notifications</h2>
+                <a class="text-xs" href="notifications.html">View all</a>
+              </div>
+              <div id="dashRecentNotifications"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.ResqDashboardPage.init();
+    });
+  </script>
+</body>
+</html>
