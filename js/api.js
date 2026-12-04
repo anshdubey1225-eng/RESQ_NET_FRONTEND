@@ -11,7 +11,7 @@
     if (typeof global.location !== 'undefined' && global.location.port === '5000') {
       return '/api';
     }
-    return 'https://onrender.com';
+    return 'https://resqnet-backend-nbma.onrender.com/api';
   }
 
   function getToken() {
